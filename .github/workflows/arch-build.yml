@@ -1,0 +1,52 @@
+name: Arch package build
+
+on:
+  schedule:
+    # Weekly, Monday 03:17 UTC (11:17 Asia/Shanghai)
+    - cron: '17 3 * * 1'
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arch-package-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: makepkg (x86_64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install Git
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm --needed git
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies from PKGBUILD
+        shell: bash
+        run: |
+          source ./PKGBUILD
+          pacman -S --noconfirm --needed "${makedepends[@]}" "${depends[@]}"
+
+      - name: Build
+        shell: bash
+        run: |
+          useradd -m builder
+          chown -R builder:builder .
+          su - builder -c "cd '$PWD' && makepkg --noconfirm --cleanbuild"
+
+      - name: Verify package
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -lh *.pkg.tar.*

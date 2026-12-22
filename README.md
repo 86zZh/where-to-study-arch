@@ -19,6 +19,15 @@ makepkg -si
 
 安装后命令为 `where-to-study`，桌面菜单中显示为 “Where To Study”。
 
+## 自动检查
+
+仓库每周一自动在 Arch 容器中执行一次 `makepkg`，推送或手动触发时也会运行。
+构建失败时，GitHub 会向工作流创建者发送失败通知（可在 GitHub 通知设置中确认
+已经开启 Actions 通知）。上游更新导致打包失效时，无需定期手动检查。
+
+GitHub 会在仓库长期无活动后暂停定时工作流；收到相关邮件后，在 Actions 页面
+手动点击一次 “Run workflow” 即可恢复。
+
 ## 说明
 
 - 包名 `where-to-study-git` 遵循 Arch 的 VCS 包命名习惯，GitHub 仓库名不受此限制。
