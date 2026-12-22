@@ -1,0 +1,5 @@
+/pkg/
+/src/
+/where-to-study-git/
+*.pkg.tar.*
+*.log

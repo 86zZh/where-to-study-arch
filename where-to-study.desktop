@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Where To Study
+Name[zh_CN]=Where To Study
+GenericName=Empty Classroom Planner
+GenericName[zh_CN]=空教室查询
+Comment=Find empty classrooms and manage your timetable at BUPT
+Comment[zh_CN]=查找北邮空教室并管理课表
+Exec=where-to-study
+Icon=where-to-study
+Terminal=false
+Categories=Education;
+Keywords=classroom;timetable;schedule;study;BUPT;
+Keywords[zh_CN]=空教室;课表;自习;北邮;

@@ -1,0 +1,28 @@
+pkgbase = where-to-study-git
+	pkgdesc = BUPT empty classroom planner and timetable app
+	pkgver = 0.4.3.r0.g33ee9687
+	pkgrel = 1
+	url = https://github.com/Nemoyuzx/where_to_study
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = git
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = pkgconf
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libsoup3
+	depends = librsvg
+	depends = libayatana-appindicator
+	depends = dbus
+	provides = where-to-study
+	conflicts = where-to-study
+	options = !lto
+	source = where-to-study-git::git+https://github.com/Nemoyuzx/where_to_study.git#branch=main
+	source = where-to-study.desktop
+	sha256sums = SKIP
+	sha256sums = 83ac58f1a67b7d13401da87ea1454f39930536178d0d66627fd241b451fb4786
+
+pkgname = where-to-study-git
