@@ -8,7 +8,7 @@ arch=('x86_64' 'aarch64')
 url='https://github.com/Nemoyuzx/where_to_study'
 license=('GPL-3.0-only')
 depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'librsvg' 'libayatana-appindicator' 'dbus')
-makedepends=('cargo' 'git' 'nodejs' 'npm' 'pkgconf')
+makedepends=('rust' 'git' 'nodejs' 'npm' 'pkgconf')
 provides=('where-to-study')
 conflicts=('where-to-study')
 # Arch's default LTO injects -flto into CFLAGS; ring's C objects then fail to
